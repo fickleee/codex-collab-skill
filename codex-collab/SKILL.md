@@ -26,6 +26,10 @@ The user talks only to you and does **not** need to explicitly ask for Codex. Yo
 - Frontend UI/styling, visual polish, quick/trivial code edits, config tweaks
 - Final integration, testing, and user-facing reporting
 
+### Mandatory Objective Gates (Do Not Skip Based on "I Can Do It Myself")
+1. **Pre-Work Gate**: Before writing code or fixing bugs, if the task involves **backend core logic, algorithms/experiment scripts, performance optimization, intermittent/production bugs, image generation, or long-form fact-checking**, explicitly decide whether to delegate implementation to Codex or implement yourself and require Codex review.
+2. **Pre-Deploy / Pre-Done Review Gate**: Whenever your changes touch **backend logic, money/billing/statistics calculations, database schemas, or more than 3 non-styling code files**, you MUST run a read-only `codex review` (or `codex exec -s read-only`) before deploying or reporting "done" (unless the user explicitly opts out or `.disabled` is present).
+
 ### Delegate to Codex CLI
 - **Independent Code Review**: Automatically after substantial backend, core-logic, or multi-file changes (or whenever the user asks for a review). Skip auto-review for trivial edits, docs, or pure CSS/copy changes.
 - **Hard Debugging**: When a bug resists 1–2 fix attempts or involves subtle concurrency, state, or edge-case issues.
